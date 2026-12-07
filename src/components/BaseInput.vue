@@ -11,7 +11,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, watch, type PropType } from 'vue';
+import { defineComponent, type PropType, computed } from 'vue';
 interface IBaseInputProps {
 	class?: string;
 	label?: string;
@@ -41,43 +41,30 @@ export default defineComponent({
 		},
 	},
 	setup(props, { emit }) {
-		const inputValue = ref<string | number>();
+		const inputValue = computed({
+			set: (value: string | number) => {
+				if (typeof value == 'number') {
+					checkMinMax(value);
+				} else emit('valueChanged', value, props.inputSettings.name);
+			},
+			get: () => props.inputSettings.value,
+		});
 
-		const checkMinMax = (valToCompare: number, type: 'min' | 'max') => {
-			if (props.inputSettings[type] || Number(props.inputSettings[type])) {
-				switch (true) {
-					case type == 'min' && valToCompare < Number(props.inputSettings.min):
-						inputValue.value = props.inputSettings.min;
-						break;
-					case type == 'max' && valToCompare > Number(props.inputSettings.max):
-						inputValue.value = props.inputSettings.max;
-						break;
-					default:
-						inputValue.value = valToCompare;
-						break;
-				}
+		const checkMinMax = (valToCompare: number) => {
+			const comparedMinNumber = Number(props.inputSettings.min);
+			const comparedMaxNumber = Number(props.inputSettings.max);
+			switch (true) {
+				case Number.isFinite(comparedMinNumber) && valToCompare < comparedMinNumber:
+					emit('valueChanged', comparedMinNumber, props.inputSettings.name);
+					break;
+				case Number.isFinite(comparedMaxNumber) && valToCompare > comparedMaxNumber:
+					emit('valueChanged', comparedMaxNumber, props.inputSettings.name);
+					break;
+				default:
+					emit('valueChanged', valToCompare, props.inputSettings.name);
+					break;
 			}
 		};
-
-		watch(
-			() => inputValue.value,
-			(newVal) => {
-				const numericVal = Number(newVal);
-				if (typeof numericVal == 'number') {
-					(['min', 'max'] as const).forEach((type) => checkMinMax(numericVal, type));
-				}
-				emit('valueChanged', inputValue.value, props.inputSettings.name);
-			},
-			{ immediate: true },
-		);
-
-		watch(
-			() => props.inputSettings.value,
-			() => {
-				if (inputValue.value !== props.inputSettings.value) inputValue.value = props.inputSettings.value;
-			},
-			{ immediate: true },
-		);
 
 		return {
 			inputValue,
