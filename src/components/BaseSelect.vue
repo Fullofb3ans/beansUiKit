@@ -37,7 +37,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed, type Component, type PropType, watch } from 'vue';
+import { defineComponent, computed, type Component, type PropType } from 'vue';
 
 interface BaseSelectProps {
 	id?: string;
@@ -76,13 +76,8 @@ export default defineComponent({
 			},
 		});
 
-		const valueChanged = () => {
-			emit('valueChanged', selectValue.value);
-		};
-
 		return {
 			selectValue,
-			valueChanged,
 		};
 	},
 });
