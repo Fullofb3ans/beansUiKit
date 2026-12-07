@@ -9,7 +9,7 @@
 			</div>
 		</label>
 		<div :class="`${selectSettings.class}__inner`">
-			<select :class="`${selectSettings.class}`" :disabled="selectSettings.disabled" :id="selectSettings.id" v-model="selectValue" @change="valueChanged">
+			<select :class="`${selectSettings.class}`" :disabled="selectSettings.disabled" :id="selectSettings.id" v-model="selectValue">
 				<option :class="`${selectSettings.class}__placeholder`" v-if="selectSettings.placeholder" disabled="true" value="">
 					{{ selectSettings.placeholder }}
 				</option>
@@ -37,7 +37,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, type Component, type PropType, watch } from 'vue';
+import { defineComponent, computed, type Component, type PropType, watch } from 'vue';
 
 interface BaseSelectProps {
 	id?: string;
@@ -69,16 +69,12 @@ export default defineComponent({
 		},
 	},
 	setup(props, { emit }) {
-		const selectValue = ref('');
-
-		watch(
-			() => props.selectSettings.value,
-			(newVal) => {
-				if (newVal) selectValue.value = String(newVal);
-				else selectValue.value = '';
+		const selectValue = computed({
+			get: () => props.selectSettings.value,
+			set: (value: string) => {
+				emit('valueChanged', value);
 			},
-			{ immediate: true },
-		);
+		});
 
 		const valueChanged = () => {
 			emit('valueChanged', selectValue.value);
