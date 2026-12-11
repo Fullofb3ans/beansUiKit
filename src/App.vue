@@ -1,24 +1,22 @@
 <template>
 	<div>
-		<!----------------------------------R2U--------------------------------->
-		<BaseInput :inputSettings="inputSettings" @valueChanged="(value) => console.log(value)">
+		<BaseInput :inputProps="inputProps" @valueChanged="(_name, value) => console.log(value)">
 			<template v-slot:input-icon></template>
 		</BaseInput>
 
-		<BaseButton :buttonSettings="buttonSettings" @clicked="console.log('clicked')"> testTitle </BaseButton>
+		<BaseButton :buttonProps="buttonProps" @clicked="console.log('clicked')"> testTitle </BaseButton>
 
-		<BaseSelect :selectSettings="selectSettings" @valueChanged="console.log('testEmit')">
+		<BaseSelect :selectProps="selectProps" @valueChanged="(_name: string, val: unknown) => console.log(val)">
 			<template v-slot:label-icon> </template>
 			<template v-slot:select-icon> </template>
 			<template v-slot:error-icon> </template>
 		</BaseSelect>
 
-		<BaseTextarea :textareaSettings="textareaSettings" @valueChanged="(value) => console.log(value)" />
+		<BaseTextarea :textareaProps="textareaProps" @valueChanged="(_name, value: string) => console.log(value)" />
 
-		<BaseCheckbox :checkboxProps="{ class: 'checkbox-class', name: 'test', label: 'label', value: false }" @valueChanged="(value, res) => console.log(value, res)" />
-		<!---------------------------------------------------------------------->
+		<BaseCheckbox :checkboxProps="{ class: 'checkbox-class', name: 'test', label: 'label', value: true }" @valueChanged="(name, value) => console.log(name, value)" />
 
-		<BaseRadio v-for="item in [1, 2, 3]" :key="item + 'r'" :propsName="'testRadio'" :propsClass="'radio'" :propsLabel="'label' + item" :propsValue="item" @valueChanged="(value, res) => console.log(value, res)" />
+		<BaseRadio v-for="item in [1, 2, 3]" :key="item + 'r'" :radio-props="{ class: 'radio', label: 'label' + item, value: item, name: 'testRadio', disabled: false }" @valueChanged="(name, val) => console.log(name, val)" />
 	</div>
 </template>
 
@@ -41,25 +39,28 @@ export default defineComponent({
 		BaseTextarea,
 	},
 	setup() {
-		const selectSettings = {
+		const selectProps = {
 			class: 'select',
 			label: 'selectLabel',
 			markedOptions: ['test1'],
 			error: 'testError',
 			disabled: false,
 			placeholder: 'Выберите значение',
-			id: 'baseSelect',
+			value: '',
+			name: 'baseSelect',
 			options: ['test1', 'test2', 'test3'],
 		};
 
-		const inputSettings = {
+		const inputProps = {
 			class: 'testInput',
 			label: 'testLabel',
 			type: 'testText',
 			value: 'test',
+			placeholder: 'Введите значение',
+			name: 'testInput',
 		};
 
-		const textareaSettings = {
+		const textareaProps = {
 			class: 'testClass',
 			label: 'testLabel',
 			value: 'testValue',
@@ -68,16 +69,16 @@ export default defineComponent({
 			disabled: false,
 		};
 
-		const buttonSettings = {
+		const buttonProps = {
 			label: 'testLabel',
 			class: 'button',
 		};
 
 		return {
-			inputSettings,
-			selectSettings,
-			textareaSettings,
-			buttonSettings,
+			inputProps,
+			selectProps,
+			textareaProps,
+			buttonProps,
 		};
 	},
 });

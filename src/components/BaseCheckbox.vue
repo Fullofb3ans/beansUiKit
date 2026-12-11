@@ -9,6 +9,7 @@
 
 <script lang="ts">
 import { defineComponent, computed, type PropType } from 'vue';
+
 interface IBaseCheckboxProps {
 	class: string;
 	label: string;
@@ -18,7 +19,6 @@ interface IBaseCheckboxProps {
 }
 
 export default defineComponent({
-	components: {},
 	emits: ['valueChanged'],
 	props: {
 		checkboxProps: {

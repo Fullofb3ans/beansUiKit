@@ -1,48 +1,43 @@
 <template>
-	<div :class="`${propsClass}__wrapper`">
-		<label v-if="propsLabel" :class="`${propsClass}__label`" :for="String(propsValue)">
-			{{ propsLabel }}
+	<div :class="`${radioProps.class}__wrapper`">
+		<label v-if="radioProps.label" :class="`${radioProps.class}__label`" :for="String(radioProps.value)">
+			{{ radioProps.label }}
 		</label>
-		<input :class="propsClass" :id="String(propsValue)" :name="propsName" type="radio" @change="emitValueChange(propsName, inputValue)" v-model="inputValue" />
+		<input :class="radioProps.class" :id="String(radioProps.value)" :name="radioProps.name" type="radio" v-model="inputValue" :disabled="radioProps.disabled" />
 	</div>
 </template>
-<script lang="ts">
-import { defineComponent, onMounted, ref } from 'vue';
 
+<script lang="ts">
+import { defineComponent, computed, type PropType } from 'vue';
+interface IBaseRadioProps {
+	class: string;
+	label: string;
+	value: string | number;
+	name: string;
+	disabled?: boolean;
+}
 export default defineComponent({
-	components: {},
 	emits: ['valueChanged'],
 	props: {
-		propsClass: {
-			type: String,
-			default: 'radio',
-		},
-		propsLabel: {
-			type: String,
-		},
-		propsValue: {
-			type: [String, Number],
-			default: null,
-		},
-		propsName: {
-			type: String,
-			default: '',
+		radioProps: {
+			type: Object as PropType<IBaseRadioProps>,
+			default: {
+				class: 'radio',
+				label: 'radioLabel',
+				value: '',
+				name: 'name',
+				disabled: false,
+			},
 		},
 	},
 	setup(props, { emit }) {
-		const inputValue = ref();
-
-		const emitValueChange = (propsName: string, inputValue: [String, Number]) => {
-			emit('valueChanged', propsName, inputValue);
-		};
-		onMounted(() => {
-			if (props.propsValue) {
-				inputValue.value = props.propsValue;
-			}
+		const inputValue = computed({
+			get: () => props.radioProps.value,
+			set: () => emit('valueChanged', props.radioProps.name, props.radioProps.value),
 		});
+
 		return {
 			inputValue,
-			emitValueChange,
 		};
 	},
 });

@@ -9,11 +9,9 @@
   ],
   "exports": {
     ".": {
-      "import": "./dist/beansBaseActions.es.js",
-      "require": "./dist/beansBaseActions.umd.js",
-      "types": "./dist/index.d.ts"
-    },
-    "./styles": "./dist/style.css"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/beansBaseActions.es.js"
+    }
   },
   "scripts": {
     "dev": "vite",

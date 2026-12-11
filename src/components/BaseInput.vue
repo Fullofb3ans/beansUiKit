@@ -1,10 +1,10 @@
 <template>
-	<div :class="`${inputSettings.class}__wrapper`">
-		<label v-if="inputSettings.label" :class="`${inputSettings.class}__label`" :for="inputSettings.name">
-			{{ inputSettings.label }}
+	<div :class="`${inputProps.class}__wrapper`">
+		<label v-if="inputProps.label" :class="`${inputProps.class}__label`" :for="inputProps.name">
+			{{ inputProps.label }}
 		</label>
-		<input :class="inputSettings.class" :id="inputSettings.name" :type="inputSettings.type" :placeholder="inputSettings.placeholder" :min="inputSettings.min" :max="inputSettings.max" :disabled="inputSettings.disabled" v-model="inputValue" />
-		<div v-if="$slots['input-icon']" :class="`${inputSettings.class}__icon__wrapper`">
+		<input :class="inputProps.class" :id="inputProps.name" :type="inputProps.type" :placeholder="inputProps.placeholder" :min="inputProps.min" :max="inputProps.max" :disabled="inputProps.disabled" v-model="inputValue" />
+		<div v-if="$slots['input-icon']" :class="`${inputProps.class}__icon__wrapper`">
 			<slot name="input-icon"></slot>
 		</div>
 	</div>
@@ -13,22 +13,21 @@
 <script lang="ts">
 import { defineComponent, type PropType, computed } from 'vue';
 interface IBaseInputProps {
-	class?: string;
-	label?: string;
-	value?: string | number;
-	type?: string;
-	placeholder?: string;
-	name?: string;
+	class: string;
+	label: string;
+	value: string | number;
+	type: string;
+	placeholder: string;
+	name: string;
 	min?: number;
 	max?: number;
 	disabled?: boolean;
 }
 
 export default defineComponent({
-	components: {},
 	emits: ['valueChanged'],
 	props: {
-		inputSettings: {
+		inputProps: {
 			type: Object as PropType<IBaseInputProps>,
 			default: {
 				class: 'input',
@@ -42,26 +41,26 @@ export default defineComponent({
 	},
 	setup(props, { emit }) {
 		const inputValue = computed({
+			get: () => props.inputProps.value,
 			set: (value: string | number) => {
 				if (typeof value == 'number') {
 					checkMinMax(value);
-				} else emit('valueChanged', value, props.inputSettings.name);
+				} else emit('valueChanged', props.inputProps.name, value);
 			},
-			get: () => props.inputSettings.value,
 		});
 
 		const checkMinMax = (valToCompare: number) => {
-			const comparedMinNumber = Number(props.inputSettings.min);
-			const comparedMaxNumber = Number(props.inputSettings.max);
+			const comparedMinNumber = Number(props.inputProps.min);
+			const comparedMaxNumber = Number(props.inputProps.max);
 			switch (true) {
 				case Number.isFinite(comparedMinNumber) && valToCompare < comparedMinNumber:
-					emit('valueChanged', comparedMinNumber, props.inputSettings.name);
+					emit('valueChanged', props.inputProps.name, comparedMinNumber);
 					break;
 				case Number.isFinite(comparedMaxNumber) && valToCompare > comparedMaxNumber:
-					emit('valueChanged', comparedMaxNumber, props.inputSettings.name);
+					emit('valueChanged', props.inputProps.name, comparedMaxNumber);
 					break;
 				default:
-					emit('valueChanged', valToCompare, props.inputSettings.name);
+					emit('valueChanged', props.inputProps.name, valToCompare);
 					break;
 			}
 		};

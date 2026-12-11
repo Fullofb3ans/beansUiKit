@@ -7,16 +7,11 @@ export default defineConfig({
   build: {
     lib: {
       entry: resolve(__dirname, 'src/components/index.ts'),
-      name: 'beansBaseActions',
+      formats: ['es'],
       fileName: (format) => `beansBaseActions.${format}.js`,
     },
     rollupOptions: {
       external: ['vue'],
-      output: {
-        globals: {
-          vue: 'Vue',
-        },
-      },
     },
   },
   plugins: [
@@ -38,8 +33,6 @@ export default defineConfig({
       bundleTypes: true,
       entryRoot: 'src/components',
       beforeWriteFile: (filePath, content) => {
-        // Log for debugging
-        console.log(`Writing dts file: ${filePath}, length: ${content.length}`);
         return { filePath, content };
       },
     }),

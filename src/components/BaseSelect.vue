@@ -1,35 +1,31 @@
 <template>
-	<div :class="[`${selectSettings.class}__wrapper`, selectSettings.disabled ? `${selectSettings.class}__wrapper--disabled` : '']">
-		<label v-if="selectSettings.label" :class="`${selectSettings.class}__label__wrapper`" :for="selectSettings.id">
-			<span :class="`${selectSettings.class}__label`">
-				{{ selectSettings.label }}
+	<div :class="`${selectProps.class}__wrapper`">
+		<label v-if="selectProps.label" :class="`${selectProps.class}__label__wrapper`" :for="selectProps.name">
+			<span :class="`${selectProps.class}__label`">
+				{{ selectProps.label }}
 			</span>
-			<div v-if="$slots['label-icon']" :class="`${selectSettings.class}__label__icon__wrapper`">
+			<div v-if="$slots['label-icon']" :class="`${selectProps.class}__label__icon__wrapper`">
 				<slot name="label-icon"></slot>
 			</div>
 		</label>
-		<div :class="`${selectSettings.class}__inner`">
-			<select :class="`${selectSettings.class}`" :disabled="selectSettings.disabled" :id="selectSettings.id" v-model="selectValue">
-				<option :class="`${selectSettings.class}__placeholder`" v-if="selectSettings.placeholder" disabled="true" value="">
-					{{ selectSettings.placeholder }}
+		<div :class="`${selectProps.class}__inner`">
+			<select :class="`${selectProps.class}`" :disabled="selectProps.disabled" :name="selectProps.name" v-model="selectValue">
+				<option :class="`${selectProps.class}__placeholder`" v-if="selectProps.placeholder" disabled="true" value="">
+					{{ selectProps.placeholder }}
 				</option>
-				<option
-					v-for="(option, index) in selectSettings.options"
-					:key="index"
-					:value="option && typeof option == 'object' && 'value' in option ? option.value : option"
-					:class="[`${selectSettings.class}__option`, selectSettings.markedOptions?.length && selectSettings.markedOptions.includes(option) ? `${selectSettings.class}__option--marked` : '']">
+				<option v-for="(option, index) in selectProps.options" :key="index" :value="option && typeof option == 'object' && 'value' in option ? option.value : option" :class="`${selectProps.class}__option`">
 					{{ option && typeof option == 'object' && 'label' in option ? option.label : option && typeof option == 'object' && 'value' in option ? option.value : option }}
 				</option>
 			</select>
-			<div v-if="$slots['select-icon']" :class="`${selectSettings.class}__icon__wrapper`">
+			<div v-if="$slots['select-icon']" :class="`${selectProps.class}__icon__wrapper`">
 				<slot name="select-icon"></slot>
 			</div>
 		</div>
-		<div v-if="selectSettings.error" :class="`${selectSettings.class}__error__wrapper`">
-			<span :class="`${selectSettings.class}__error`">
-				{{ selectSettings.error }}
+		<div v-if="selectProps.error" :class="`${selectProps.class}__error__wrapper`">
+			<span :class="`${selectProps.class}__error`">
+				{{ selectProps.error }}
 			</span>
-			<div v-if="$slots['error-icon']" :class="`${selectSettings.class}__error__icon__wrapper`">
+			<div v-if="$slots['error-icon']" :class="`${selectProps.class}__error__icon__wrapper`">
 				<slot name="error-icon"></slot>
 			</div>
 		</div>
@@ -40,39 +36,38 @@
 import { defineComponent, computed, type Component, type PropType } from 'vue';
 
 interface BaseSelectProps {
-	id?: string;
-	class?: string;
-	label?: string;
-	value?: string | number;
+	name: string;
+	class: string;
+	label: string;
+	value: string | number;
 	placeholder?: string;
-	disabled?: boolean;
-	error?: string;
+	disabled: boolean;
+	error: string;
 	labelIcon?: Component;
 	selectIcon?: Component;
 	errorIcon?: Component;
-	options?: unknown[];
-	markedOptions?: unknown[];
+	options: unknown[];
 }
 
 export default defineComponent({
 	emits: ['valueChanged'],
 	props: {
-		selectSettings: {
+		selectProps: {
 			type: Object as PropType<BaseSelectProps>,
 			default: {
 				class: 'select',
-				id: 'baseSelect',
+				name: 'baseSelect',
 				options: [],
-				markedOptions: [],
+				placeholder: 'Выберите значение',
 				disabled: false,
 			},
 		},
 	},
 	setup(props, { emit }) {
 		const selectValue = computed({
-			get: () => props.selectSettings.value,
+			get: () => props.selectProps.value ?? '',
 			set: (value: string) => {
-				emit('valueChanged', value);
+				emit('valueChanged', props.selectProps.name, value);
 			},
 		});
 

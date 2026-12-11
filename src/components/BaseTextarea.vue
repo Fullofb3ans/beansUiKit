@@ -1,31 +1,29 @@
 <template>
-	<div :class="`${textareaSettings.class}__wrapper`">
-		<label v-if="textareaSettings.label" :class="`${textareaSettings.class}__label`" :for="textareaSettings.class">
-			{{ textareaSettings.label }}
+	<div :class="`${textareaProps.class}__wrapper`">
+		<label v-if="textareaProps.label" :class="`${textareaProps.class}__label`" :for="textareaProps.class">
+			{{ textareaProps.label }}
 		</label>
-		<textarea :class="textareaSettings.class" :id="textareaSettings.class" :placeholder="textareaSettings.placeholder" :disabled="textareaSettings.disabled" v-model="inputValue" />
+		<textarea :class="textareaProps.class" :id="textareaProps.class" :placeholder="textareaProps.placeholder" :disabled="textareaProps.disabled" v-model="inputValue" />
 	</div>
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, watch, type PropType } from 'vue';
+import { defineComponent, computed, type PropType } from 'vue';
 
-interface ITextareaSettings {
-	class?: string;
-	label?: string;
-	value?: string | number;
-	type?: string;
-	placeholder?: string;
-	name?: string;
-	disabled?: boolean;
+interface ITextareaProps {
+	class: string;
+	label: string;
+	value: string | number;
+	placeholder: string;
+	name: string;
+	disabled: boolean;
 }
 
 export default defineComponent({
-	components: {},
 	emits: ['valueChanged'],
 	props: {
-		textareaSettings: {
-			type: Object as PropType<ITextareaSettings>,
+		textareaProps: {
+			type: Object as PropType<ITextareaProps>,
 			default: {
 				class: 'textarea',
 				value: '',
@@ -36,15 +34,10 @@ export default defineComponent({
 		},
 	},
 	setup(props, { emit }) {
-		const inputValue = ref(props.textareaSettings.value);
-
-		watch(
-			() => inputValue.value,
-			() => {
-				emit('valueChanged', inputValue.value, props.textareaSettings.name);
-			},
-			{ immediate: true },
-		);
+		const inputValue = computed({
+			get: () => props.textareaProps.value,
+			set: (value) => emit('valueChanged', props.textareaProps.name, value),
+		});
 
 		return {
 			inputValue,
