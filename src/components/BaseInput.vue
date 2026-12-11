@@ -3,7 +3,7 @@
 		<label v-if="inputProps.label" :class="`${inputProps.class}__label`" :for="inputProps.name">
 			{{ inputProps.label }}
 		</label>
-		<input :class="inputProps.class" :id="inputProps.name" :type="inputProps.type" :placeholder="inputProps.placeholder" :min="inputProps.min" :max="inputProps.max" :disabled="inputProps.disabled" v-model="inputValue" />
+		<input :class="inputProps.class" :id="inputProps.name" :type="inputProps.type ?? 'text'" :placeholder="inputProps.placeholder" :min="inputProps.min" :max="inputProps.max" :disabled="inputProps.disabled" v-model="inputValue" />
 		<div v-if="$slots['input-icon']" :class="`${inputProps.class}__icon__wrapper`">
 			<slot name="input-icon"></slot>
 		</div>
@@ -16,7 +16,7 @@ interface IBaseInputProps {
 	class: string;
 	label?: string;
 	value: string | number;
-	type: string;
+	type?: string;
 	placeholder: string;
 	name: string;
 	min?: number;
