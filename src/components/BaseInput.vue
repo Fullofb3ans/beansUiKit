@@ -14,7 +14,7 @@
 import { defineComponent, type PropType, computed } from 'vue';
 interface IBaseInputProps {
 	class: string;
-	label: string;
+	label?: string;
 	value: string | number;
 	type: string;
 	placeholder: string;

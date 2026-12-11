@@ -14,7 +14,7 @@ import { defineComponent, type PropType } from 'vue';
 
 interface IButtonProps {
 	class: string;
-	label: string;
+	label?: string;
 	disabled?: boolean;
 }
 

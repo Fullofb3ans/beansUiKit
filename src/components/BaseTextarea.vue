@@ -12,7 +12,7 @@ import { defineComponent, computed, type PropType } from 'vue';
 
 interface ITextareaProps {
 	class: string;
-	label: string;
+	label?: string;
 	value: string | number;
 	placeholder: string;
 	name: string;

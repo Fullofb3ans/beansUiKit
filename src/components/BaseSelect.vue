@@ -38,11 +38,11 @@ import { defineComponent, computed, type Component, type PropType } from 'vue';
 interface BaseSelectProps {
 	name: string;
 	class: string;
-	label: string;
+	label?: string;
 	value: string | number;
 	placeholder?: string;
-	disabled: boolean;
-	error: string;
+	disabled?: boolean;
+	error?: string;
 	labelIcon?: Component;
 	selectIcon?: Component;
 	errorIcon?: Component;

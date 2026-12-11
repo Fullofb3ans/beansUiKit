@@ -9,13 +9,15 @@
 
 <script lang="ts">
 import { defineComponent, computed, type PropType } from 'vue';
+
 interface IBaseRadioProps {
 	class: string;
-	label: string;
+	label?: string;
 	value: string | number;
 	name: string;
 	disabled?: boolean;
 }
+
 export default defineComponent({
 	emits: ['valueChanged'],
 	props: {

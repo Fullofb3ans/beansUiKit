@@ -12,7 +12,7 @@ import { defineComponent, computed, type PropType } from 'vue';
 
 interface IBaseCheckboxProps {
 	class: string;
-	label: string;
+	label?: string;
 	value: boolean;
 	name: string;
 	disabled?: boolean;
